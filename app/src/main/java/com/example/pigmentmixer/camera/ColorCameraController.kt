@@ -137,9 +137,8 @@ class ColorCameraController(private val context: Context) {
         val camera2Control = Camera2CameraControl.from(control)
 
         val options = CaptureRequestOptions.Builder()
-            .setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON)
-            .setCaptureRequestOption(CaptureRequest.CONTROL_AWB_MODE, CaptureRequest.CONTROL_AWB_MODE_AUTO)
-            .setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
+            .setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, false)
+            .setCaptureRequestOption(CaptureRequest.CONTROL_AWB_LOCK, false)
             .build()
 
         camera2Control.setCaptureRequestOptions(options)
@@ -157,24 +156,13 @@ class ColorCameraController(private val context: Context) {
         val control = cameraControl ?: return
         val camera2Control = Camera2CameraControl.from(control)
 
-        val builder = CaptureRequestOptions.Builder()
-            .setCaptureRequestOption(CaptureRequest.CONTROL_AWB_LOCK, true)
+        // Фиксируем текущую экспозицию и баланс белого, не переключая камеру в ручной режим
+        val options = CaptureRequestOptions.Builder()
             .setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, true)
+            .setCaptureRequestOption(CaptureRequest.CONTROL_AWB_LOCK, true)
+            .build()
 
-        if (lockedIso != null && lockedExposureTime != null) {
-            builder
-                .setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
-                .setCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY, lockedIso!!)
-                .setCaptureRequestOption(CaptureRequest.SENSOR_EXPOSURE_TIME, lockedExposureTime!!)
-        }
-
-        if (lockedFocusDistance != null) {
-            builder
-                .setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
-                .setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, lockedFocusDistance!!)
-        }
-
-        camera2Control.setCaptureRequestOptions(builder.build())
+        camera2Control.setCaptureRequestOptions(options)
     }
 
     private fun extractCenterAverageRgb(image: ImageProxy, boxSize: Int): Triple<Int, Int, Int> {
