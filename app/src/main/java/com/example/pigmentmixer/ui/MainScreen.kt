@@ -122,7 +122,8 @@ fun MainScreen(viewModel: PigmentViewModel) {
                             Text(
                                 text = "1. Базовые пигменты (${state.pigments.size}/10)",
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             if (state.pigments.size < 10) {
                                 FilledTonalButton(
@@ -191,15 +192,17 @@ fun MainScreen(viewModel: PigmentViewModel) {
                         ) {
                             OutlinedButton(
                                 onClick = { viewModel.startScanning(ScanMode.SET_TARGET) },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                             ) {
-                                Text("Сканировать")
+                                Text("Сканировать", maxLines = 1, softWrap = false)
                             }
                             OutlinedButton(
                                 onClick = { viewModel.toggleRalDialog(true) },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                             ) {
-                                Text("Каталог RAL")
+                                Text("Каталог RAL", maxLines = 1, softWrap = false)
                             }
                         }
                     }
